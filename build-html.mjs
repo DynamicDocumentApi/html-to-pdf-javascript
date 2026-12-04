@@ -9,12 +9,14 @@ const longDate = (iso) =>
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const lines = (list) => list.map((line) => escape(line) + "<br>").join("");
 
-export function buildInvoice() {
+/** `size`: number of line items. More than the invoice has repeats them. */
+export function buildInvoice(size) {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
   const invoice = JSON.parse(read("invoice.json"));
   const { seller, customer } = invoice;
 
-  const rows = invoice.items.map((item, index) => {
+  const items = Array.from({ length: size ?? invoice.items.length }, (_, i) => invoice.items[i % invoice.items.length]);
+  const rows = items.map((item, index) => {
     const unit = toCents(item.unit_price);
     return { ...item, n: index + 1, cents: unit * item.qty, unit: usd(unit), amount: usd(unit * item.qty) };
   });

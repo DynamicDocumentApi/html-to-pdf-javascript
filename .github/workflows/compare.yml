@@ -35,6 +35,12 @@ jobs:
       - name: Render with every library
         run: npm run compare
 
+      - name: Try longer documents
+        run: |
+          node long-table.mjs html2pdf.js 36 500 1000 1500 | tee results/long-table.txt
+          node long-table.mjs jspdf 1500 | tee -a results/long-table.txt
+          node long-table.mjs puppeteer 1500 | tee -a results/long-table.txt
+
       - uses: actions/upload-artifact@v7
         with:
           name: comparison
