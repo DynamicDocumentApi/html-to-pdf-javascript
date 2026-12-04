@@ -1,0 +1,41 @@
+# Renders the invoice with every library on Ubuntu 24.04 and uploads the PDFs, page images and results.json
+# as an artifact. No API key needed.
+name: Compare JavaScript HTML-to-PDF libraries
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["*.mjs", "invoice.*", "package*.json", ".github/workflows/compare.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Ubuntu 23.10 and later block the unprivileged user namespaces Chrome's sandbox needs (AppArmor), and Chrome
+      # then refuses to start ("No usable sandbox!"). Allow them instead of turning the sandbox off with --no-sandbox.
+      - name: Let Chrome use its sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Packages and browsers
+        run: |
+          npm ci
+          npx puppeteer browsers install chrome
+          npx playwright install chromium
+          du -sh ~/.cache/puppeteer ~/.cache/ms-playwright
+
+      - name: Render with every library
+        run: npm run compare
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: comparison
+          path: results
