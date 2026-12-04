@@ -37,9 +37,10 @@ jobs:
 
       - name: Try longer documents
         run: |
-          node long-table.mjs html2pdf.js 36 500 1000 1500 | tee results/long-table.txt
-          node long-table.mjs jspdf 1500 | tee -a results/long-table.txt
-          node long-table.mjs puppeteer 1500 | tee -a results/long-table.txt
+          {
+            node long-table.mjs html2pdf.js 36 500 1000 1500
+            for library in jspdf pdfmake playwright puppeteer; do node long-table.mjs $library 1500; done
+          } | tee results/long-table.txt
 
       - uses: actions/upload-artifact@v7
         with:
