@@ -1,0 +1,105 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux x64",
+  "libraries": {
+    "puppeteer": {
+      "versions": {
+        "puppeteer": "26.0.0"
+      },
+      "seconds": 3.74,
+      "kilobytes": 240,
+      "pages": 2,
+      "charactersPerPage": [
+        1956,
+        947
+      ],
+      "completeRows": 36,
+      "totals": true,
+      "blankPages": 0,
+      "javascript": true
+    },
+    "playwright": {
+      "versions": {
+        "playwright": "1.65.2"
+      },
+      "seconds": 0.88,
+      "kilobytes": 158,
+      "pages": 2,
+      "charactersPerPage": [
+        1963,
+        949
+      ],
+      "completeRows": 36,
+      "totals": true,
+      "blankPages": 0,
+      "javascript": true
+    },
+    "jspdf-unchanged": {
+      "versions": {
+        "jspdf": "4.2.1",
+        "html2canvas": "1.4.1"
+      },
+      "seconds": 3.06,
+      "kilobytes": 436,
+      "pages": 2,
+      "charactersPerPage": [
+        2041,
+        952
+      ],
+      "completeRows": 36,
+      "totals": true,
+      "blankPages": 2,
+      "javascript": true
+    },
+    "jspdf": {
+      "versions": {
+        "jspdf": "4.2.1",
+        "html2canvas": "1.4.1"
+      },
+      "seconds": 3.41,
+      "kilobytes": 691,
+      "pages": 2,
+      "charactersPerPage": [
+        1962,
+        914
+      ],
+      "completeRows": 36,
+      "totals": true,
+      "blankPages": 0,
+      "javascript": true
+    },
+    "html2pdf.js": {
+      "versions": {
+        "html2pdf.js": "0.14.0"
+      },
+      "seconds": 3.41,
+      "kilobytes": 933,
+      "pages": 2,
+      "charactersPerPage": [
+        60,
+        60
+      ],
+      "completeRows": 0,
+      "totals": false,
+      "blankPages": 0,
+      "javascript": true
+    },
+    "pdfmake": {
+      "versions": {
+        "pdfmake": "0.3.15",
+        "html-to-pdfmake": "2.6.0"
+      },
+      "seconds": 0.91,
+      "kilobytes": 35,
+      "pages": 2,
+      "charactersPerPage": [
+        913,
+        1984
+      ],
+      "completeRows": 36,
+      "totals": true,
+      "blankPages": 0,
+      "javascript": false
+    }
+  }
+}

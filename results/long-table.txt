@@ -1,0 +1,8 @@
+html2pdf.js, 36 line items: 2 pages, 2 with content, 0.9 MB, 3.3 s
+html2pdf.js, 500 line items: 16 pages, 16 with content, 10.3 MB, 5.6 s
+html2pdf.js, 1000 line items: 30 pages, 30 with content, 20.4 MB, 8.3 s
+html2pdf.js, 1500 line items: 45 pages, 0 with content, 0.1 MB, 8.4 s
+jspdf, 1500 line items: 44 pages, 44 with content, 8.7 MB, 10.3 s
+pdfmake, 1500 line items: 38 pages, 38 with content, 0.4 MB, 4.6 s
+playwright, 1500 line items: 46 pages, 46 with content, 0.4 MB, 1.9 s
+puppeteer, 1500 line items: 46 pages, 46 with content, 3.5 MB, 4.2 s
